@@ -1,7 +1,7 @@
 # Marine-Pollution-Detection
 This project implements a comprehensive deep learning pipeline for detecting and classifying marine pollution, specifically solid waste in water and oil spills.
 
-Features:
+# Features:
 Image Classification: Uses ResNet-50 and CSPResNet-50 models to classify images as containing liquid (oil) or solid waste
 
 Object Detection: Implements YOLOv8 for detecting and localizing solid waste objects in images
@@ -10,7 +10,7 @@ Segmentation: Utilizes YOLOv8 segmentation for precise oil spill detection and o
 
 Multi-model Pipeline: Combines classification with specialized detection/segmentation models for accurate pollution identification
 
-Installation
+# Installation
 Prerequisites
 Python 3.7+
 
@@ -18,7 +18,7 @@ CUDA-capable GPU (recommended)
 
 16GB+ RAM
 
-Required Libraries:
+# Required Libraries:
 torch torchvision torchaudio
 ultralytics
 timm
@@ -27,7 +27,8 @@ seaborn
 matplotlib
 Pillow
 pyyaml
-Dataset Structure:
+
+# Dataset Structure:
 Organize your datasets in the following structure:
 datasets/
 ├── waste_in_water.v1i.yolov8/
@@ -62,16 +63,17 @@ datasets/
         ├── images/
         └── labels/
         Usage
-1. Training the Classification Models:
+        
+# Training the Classification Models:
 Run the ResNet or CSPNet training cells in the notebook:
-# For ResNet training
+For ResNet training:
 Run the cell under RESNET markdown.
 
-# For CSPNet training  
+For CSPNet training:
 Run the cell under CSP markdown.
 
-2. Training YOLO Models:
-# For segmentation model (oil spills)
+# Training YOLO Models:
+For segmentation model (oil spills):
 model = YOLO('yolov8n-seg.pt')
 model.train(
     data="path/to/dataset/data.yaml",
@@ -81,7 +83,7 @@ model.train(
     device="cuda"
 )
 
-# For detection model (solid waste)
+For detection model (solid waste):
 model = YOLO('yolov8n.pt')
 model.train(
     data="path/to/dataset/data.yaml",
@@ -90,7 +92,8 @@ model.train(
     imgsz=224,
     device="cuda"
 )
-3. Inference Pipeline:
+
+# Inference Pipeline:
 The complete inference process includes:
 
 Classification: Identify waste type (liquid/solid)
@@ -103,12 +106,12 @@ Segmentation: Oil spill segmentation
 
 Results: Save processed images with annotations
 
-# Load trained model
+Load trained model
 model.load_state_dict(torch.load('model_weights.pth'))
 
-# Perform inference
+Perform inference
 results = model.predict(image_path)
-Model Performance
+# Model Performance
 The models achieve:
 
 Classification: High accuracy in waste type identification
@@ -119,7 +122,7 @@ Segmentation: Precise oil spill boundary detection
 
 Evaluation Metrics: Precision, Recall, F1-Score, Confusion Matrix
 
-Configuration:
+# Configuration:
 Update the following paths in the code:
 
 Dataset directories
@@ -128,7 +131,7 @@ Model save paths
 
 Output directories for processed images
 
-Output:
+# Output:
 The pipeline generates:
 
 Classified images (liquid/solid)
@@ -141,7 +144,7 @@ Performance metrics and visualizations
 
 Processed images saved in organized directories
 
-Notes:
+# Notes:
 Ensure proper GPU configuration for faster training
 
 Adjust batch size based on available GPU memory
@@ -150,7 +153,7 @@ Modify image size according to your requirements
 
 Update class names in YAML files to match your dataset
 
-Support:
+# Support:
 For issues related to model training or inference, check:
 
 CUDA compatibility
